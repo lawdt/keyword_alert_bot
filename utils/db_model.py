@@ -12,6 +12,7 @@ __all__ = [
   'User',
   'User_subscribe_list',
   'User_block_list',
+  'Default_channel',
 ]
 
 # 获取项目根目录
@@ -83,6 +84,15 @@ class User_block_list(_Base):
             # (('user_id', 'channel_name','chat_id', 'blocked_username'), True),  # user_id, chat_id和blocked_username整体作为唯一索引
         )
     
+class Default_channel(_Base):
+    """
+    Chats where plain keywords sent to the bot are watched (shared by all users)
+    """
+    channel_name = CharField(64, null=False, default='')  # username without @, empty for private chats
+    chat_id = CharField(50, null=False, unique=True)  # marked id, e.g. -1001630956637
+    title = CharField(255, null=False, default='')
+    create_time = DateTimeField('%Y-%m-%d %H:%M:%S', null=True)
+
 class _Db:
   def __init__(self):
     #创建实例类
@@ -90,6 +100,7 @@ class _Db:
       User,
       User_subscribe_list,
       User_block_list,
+      Default_channel,
     ]
     for model_class in init_class:
       try:

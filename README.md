@@ -53,6 +53,31 @@ python3 ./main.py
 
 ## Usage
 
+### Quick mode (default chats)
+
+Add flea market chats in the bot («💬 Чаты» → «➕ Добавить барахолку», or just send a `t.me` link / `@username`).
+`default_channels` in `config.yml` is only the initial list, copied into the DB on first start.
+A newly added chat gets all already watched words; removing a chat turns its subscriptions off.
+
+Then just send the bot a word:
+
+```
+xbox, геймпад
+беговая дорожка
+```
+
+Each word (comma or new line separated, phrases with spaces are fine) is watched in all default chats.
+Plain keywords are case-insensitive.
+
+Buttons:
+
+- reply keyboard: «📋 Мои слова», «💬 Чаты», «❓ Помощь»;
+- the chat list has a ❌ button per chat and «➕ Добавить барахолку»;
+- the list has a ❌ button per word and «Удалить все»;
+- every alert has «🔕 Не следить за …», which removes that word from all chats.
+
+The commands below still work for chats outside the default list.
+
 ### Basic keyword matching
 
 ```
@@ -86,7 +111,7 @@ Use JavaScript-like regex syntax wrapped in `/`. Supported flags: `i`, `g`
 | `/unsubscribe` | Unsubscribe keywords from channels |
 | `/unsubscribe_id` | Unsubscribe by subscription ID |
 | `/unsubscribe_all` | Remove all subscriptions |
-| `/list` | Show all active subscriptions |
+| `/list` | Show watched words with delete buttons |
 | `/cancel` | Cancel current operation |
 | `/help` | Show help message |
 

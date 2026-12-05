@@ -24,6 +24,13 @@ proxy:
   port: null # e.g. 1088
 
 
+# Initial chats for the simplified flow (any plain text sent to the bot is a list of keywords
+# watched in all of these chats). Copied into the DB on first start, after that the list
+# is managed from the bot: «💬 Чаты» -> add / remove. Usernames, @usernames or t.me links.
+default_channels:
+  - baraholka_Monte
+  - montenegro_market
+
 # 自动退群/频道（针对无有效订阅记录的群/频道）
 auto_leave_channel: false
 
